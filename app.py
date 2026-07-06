@@ -1,22 +1,18 @@
 # app.py
 import streamlit as st
 import numpy as np
-
-# --- CRITICAL SYSTEM REFRESH FIX ---
 import matplotlib
-matplotlib.use('Agg')  # Prevents thread locking or blank rendering screens
+matplotlib.use('Agg')  # Prevents blank rendering screens
 import matplotlib.pyplot as plt
-# -----------------------------------
-
 from sklearn.neural_network import MLPClassifier
 from sklearn.datasets import make_moons, make_circles, make_blobs, make_classification
 
-# Configure an ultra-wide cinematic layout
+# ultra-wide cinematic layout
 st.set_page_config(page_title="Neural Network Mathematics Engine", layout="wide")
 st.title("Neural Network Pipeline & Operational Mechanics")
 st.write("Configure the architectural matrix. This simulator visualizes exactly how a neural network processes inputs, calculates errors, and morphs geometrical boundaries.")
 
-# --- SIDEBAR: ALL MATHEMATICAL FUNCTIONS PIPELINE ---
+# SIDEBAR
 st.sidebar.header("Mathematical Function Parameters")
 
 # 1. Target Problem Datasets
@@ -66,7 +62,7 @@ loss_function = st.sidebar.selectbox(
 
 epochs = st.sidebar.slider("Training Epoch Cycles", min_value=50, max_value=3000, value=800, step=50)
 
-# --- BACKEND MATHEMATICS: DATA DESIGN ---
+# --- BACKEND MATHEMATICS: DATA DESIGN --
 def generate_data(problem):
     np.random.seed(42)
     if problem == "XOR Non-Linear Logic Gate":
@@ -201,11 +197,11 @@ with col2:
             predictions = mlp.predict_proba(grid_points)[:, 1].reshape(xx.shape)
             contour_levels = 35
 
-        # 3. Create high-appeal Matplotlib Visual Canvas
+        # 3.high-appeal Matplotlib Visual Canvas
         fig, ax = plt.subplots(figsize=(8, 6.2))
         ax.set_facecolor('#fdfdfd')
         
-        # Fill canvas space with highly appealing contour gradients
+        # canvas space with highly appealing contour gradients
         contour = ax.contourf(xx, yy, predictions, levels=contour_levels, cmap="coolwarm", alpha=0.75)
         
         # Map out the precise split threshold center line
